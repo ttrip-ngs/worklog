@@ -230,7 +230,7 @@ Access ポリシーを自分のメールアドレス1件に絞っている限り
 
 | 項目 | 取得方法 |
 | --- | --- |
-| `routes[0].pattern` | 公開する独自ドメインのホスト名 |
+| `routes[].pattern` | 公開する独自ドメインのホスト名(複数可。すべて Access アプリに登録する) |
 | `vars.ACCESS_TEAM_DOMAIN` | Zero Trust ダッシュボードの `<team>.cloudflareaccess.com` |
 | `vars.ACCESS_AUD` | Zero Trust > Access > Applications > 当該アプリの Audience タグ |
 | `d1_databases[0].database_id` | `wrangler d1 create worklog-db` の出力 |
