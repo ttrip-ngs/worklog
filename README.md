@@ -61,16 +61,16 @@ npx wrangler d1 create worklog-db      # 出力された database_id を控え�
 
 ### 2. Access アプリケーションを作る
 
-Zero Trust ダッシュボード > Access > Applications で、公開する独自ドメインのホスト名に対する
-Self-hosted アプリケーションを作成し、ポリシーを自分のメールアドレスに絞る。作成後の
-Overview に表示される **Audience (AUD) タグ** を控える。チームドメイン
+Zero Trust ダッシュボード > Access > Applications で、公開する独自ドメインのホスト名(複数ある
+場合はすべて)に対する Self-hosted アプリケーションを作成し、ポリシーを自分のメールアドレスに
+絞る。作成後の Overview に表示される **Audience (AUD) タグ** を控える。チームドメイン
 (`<team>.cloudflareaccess.com`) も控える。
 
 ### 3. wrangler.jsonc の TODO を差し替える
 
 | 項目 | 入れる値 |
 | --- | --- |
-| `routes[0].pattern` | 公開する独自ドメインのホスト名 |
+| `routes[].pattern` | 公開する独自ドメインのホスト名(複数可。すべて Access アプリに登録する) |
 | `vars.ACCESS_TEAM_DOMAIN` | `<team>.cloudflareaccess.com` |
 | `vars.ACCESS_AUD` | Access アプリの Audience タグ |
 | `vars.ALLOWED_EMAILS` | (任意) 許可するメール。カンマ区切り |
