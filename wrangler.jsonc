@@ -12,17 +12,11 @@
   },
 
   // 独自ドメインで公開する。ttripnw.com は Cloudflare 管理下のゾーン。
-  // 個人用アプリは *.app.ttripnw.com に統一する(2026-12-08 方針)。移行期間中は旧ドメインも
-  // 並行稼働させ、期間終了後に worklog.ttripnw.com を削除する。どちらのホスト名も同じ
-  // Access アプリ "worklog" に登録済みなので、ACCESS_AUD は共通のまま。
+  // 個人用アプリは *.app.ttripnw.com に統一している(2026-12-08 方針)。旧ドメイン
+  // worklog.ttripnw.com からの移行は完了済み。
   "routes": [
     {
       "pattern": "worklog.app.ttripnw.com",
-      "custom_domain": true
-    },
-    {
-      // 旧ドメイン。並行稼働期間の終了後に削除する。
-      "pattern": "worklog.ttripnw.com",
       "custom_domain": true
     }
   ],
